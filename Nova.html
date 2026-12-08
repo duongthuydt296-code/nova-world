@@ -1,0 +1,622 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<link rel="icon" type="image/png" sizes="512x512" href="./favicon.png?v=3"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA - WORLD OF DIGITAL</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #080d19;
+    color: white;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: #0c1424;
+    border-bottom: 1px solid #1d2b43;
+}
+
+/* NOVA LOGO */
+.nova-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #ffffff;
+}
+
+.nova-icon {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 7px #168bff);
+}
+
+.nova-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.nova-brand span {
+    background: linear-gradient(90deg, #ffffff, #60a5fa, #22d3ee);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.status {
+    color: #65e6a1;
+    font-size: 12px;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.hero {
+    background: linear-gradient(135deg,#142b49,#111426);
+    padding: 45px 30px;
+    border-radius: 20px;
+    border: 1px solid #263d5e;
+    margin-bottom: 30px;
+}
+
+.hero small {
+    color: #65b9ff;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: clamp(32px,6vw,55px);
+    margin: 15px 0;
+}
+
+.hero p {
+    color: #9eb1ca;
+}
+
+.clock {
+    font-size: 35px;
+    color: #65b9ff;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+}
+
+.card {
+    background: #111c30;
+    border: 1px solid #253752;
+    border-radius: 15px;
+    padding: 25px;
+    transition: 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #65b9ff;
+    background: #172942;
+}
+
+.card h2 {
+    font-size: 20px;
+}
+
+.card p {
+    color: #91a7c3;
+    font-size: 14px;
+}
+
+button {
+    background: #1685d0;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #36a9ff;
+}
+
+.result {
+    color: #65b9ff;
+    margin-top: 15px;
+    min-height: 25px;
+}
+
+footer {
+    text-align: center;
+    color: #63758f;
+    padding: 35px;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="nova-brand">
+        <div class="nova-icon">
+            <svg viewBox="0 0 64 64"
+                 xmlns="http://www.w3.org/2000/svg">
+
+                <defs>
+                    <linearGradient id="novaGradient"
+                        x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="50%" stop-color="#38bdf8"/>
+                        <stop offset="100%" stop-color="#2563eb"/>
+                    </linearGradient>
+                </defs>
+
+                <path d="M32 3 L61 32 L32 61 L3 32 Z"
+                    fill="none"
+                    stroke="url(#novaGradient)"
+                    stroke-width="3.5"
+                    stroke-linejoin="round"/>
+
+                <path d="M18 46 V18 L46 46 V18"
+                    fill="none"
+                    stroke="url(#novaGradient)"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"/>
+            </svg>
+        </div>
+
+        <span>NOVA</span>
+    </div>
+
+    <div class="status">● SYSTEM ONLINE</div>
+</header><div class="container">
+
+    <section class="hero">
+        <small>WELCOME TO YOUR SPACE</small>
+        <h1>THE DIGITAL WORLD.</h1>
+        <p>Một góc nhỏ của internet, do tôi tạo ra.</p>
+
+        <div class="clock" id="clock">00:00:00</div>
+        <p id="date"></p>
+    </section>
+
+    <div class="grid">
+
+       <div class="card">
+    <h2>🎮 Mini Games</h2>
+    <p>Chọn trò chơi bạn muốn thử!</p>
+
+    <button onclick="playGame()">🎲 Đoán số</button>
+    <button onclick="startSnake()">🐍 Rắn săn mồi</button>
+<button onclick="startChess()">♟️ Cờ vua</button>
+<div id="chessArea"></div>
+    <div class="result" id="game"></div>
+    <div id="gameArea"></div>
+</div>
+        <div class="card">
+            <h2>💡 Fact mà có thể bạn chưa biết</h2>
+            <p>Khám phá một sự thật thú vị.</p>
+            <button onclick="randomFact()">Khám phá</button>
+            <div class="result" id="fact"></div>
+        </div>
+
+       <div class="card">
+    <h2>🧮 Calculator</h2>
+    <p>Máy tính bỏ túi mini với 4 phép tính.</p>
+
+    <input id="a" type="number" placeholder="Số thứ nhất">
+    <input id="b" type="number" placeholder="Số thứ hai">
+
+    <button onclick="calculate('+')">+</button>
+    <button onclick="calculate('-')">−</button>
+    <button onclick="calculate('*')">×</button>
+    <button onclick="calculate('/')">÷</button>
+
+    <div class="result" id="calc"></div>
+</div>
+
+        <div class="card">
+            <h2>🚀 Click Counter</h2>
+            <p>Bạn đã nhấn nút bao nhiêu lần?</p>
+            <h2 id="count">0</h2>
+            <button onclick="counter++ ; updateCount()">
+                CLICK ME!
+            </button>
+            <button onclick="counter=0;updateCount()">
+                RESET
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    NEXUS © 2026 | CREATED BY YEGHXV54 (DƯƠNG GIA BÌNH)
+</footer>
+
+<script>
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString("vi-VN");
+
+    document.getElementById("date").textContent =
+        now.toLocaleDateString("vi-VN", {
+            weekday: "long",
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        });
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+let counter = 0;
+
+function updateCount() {
+    document.getElementById("count").textContent = counter;
+}
+
+function playGame() {
+    const number = Math.floor(Math.random() * 10) + 1;
+
+    const guess = prompt("Đoán một số từ 1 đến 10:");
+
+    if (guess === null || guess.trim() === "") return;
+
+    const value = Number(guess);
+
+    if (!Number.isInteger(value) || value < 1 || value > 10) {
+        alert("Hãy nhập số nguyên từ 1 đến 10!");
+    } else if (value === number) {
+        document.getElementById("game").textContent =
+            "🎉 Chính xác! Bạn thật may mắn!";
+    } else {
+        document.getElementById("game").textContent =
+            "Chưa đúng! Đáp án là " + number;
+    }
+}
+function randomFact() {
+    const facts = [
+        "Mật ong có thể được bảo quản rất lâu.",
+        "Bạch tuộc có ba trái tim.",
+        "Sao Kim quay theo chiều ngược với đa số hành tinh.",
+        "Một ngày trên sao Kim dài hơn một năm của nó.",
+        "Internet không phải là World Wide Web.",
+        "Có loài Thằn lằn có độc mạnh đến mức chết người.",
+        "Diện tích của Nga lớn hơn Mặt TRăng.",
+        "Có 1 loài bò sát có 3 mắt.",
+        "Giun đất có 5 trái tim.",
+        "Vua Triệu Đà của Trung Quốc từng là vua của Việt Nam sau khi đánh bại Nhà nước Âu Lạc🥲.",
+        "Trò chơi roblox từng sinh ra không phải để chơi.",
+        "Nỏ thần Liên Châu trong sự tích Nỏ Thần ở Việt Nam có thật nhờ kỹ thuật đúc đồng tài ba của họ."
+    ];
+
+    const random = Math.floor(Math.random()*facts.length);
+
+    document.getElementById("fact").textContent =
+        "✨ " + facts[random];
+}
+
+function calculate(operator) {
+    const a = document.getElementById("a").value;
+    const b = document.getElementById("b").value;
+    const result = document.getElementById("calc");
+
+    if (a === "" || b === "") {
+        result.textContent = "Hãy nhập đủ hai số!";
+        return;
+    }
+
+    const x = Number(a);
+    const y = Number(b);
+    let answer;
+
+    switch (operator) {
+        case '+':
+            answer = x + y;
+            break;
+        case '-':
+            answer = x - y;
+            break;
+        case '*':
+            answer = x * y;
+            break;
+        case '/':
+            if (y === 0) {
+                result.textContent = "Không thể chia cho 0!";
+                return;
+            }
+            answer = x / y;
+            break;
+    }
+
+    result.textContent = "Kết quả: " + answer;
+}
+
+let snakeTimer;
+let snake;
+let food;
+let snakeDirection;
+let snakeScore;
+let snakeRunning = false;
+let snakeCanvas;
+let snakeCtx;
+
+function startSnake() {
+    clearInterval(snakeTimer);
+
+    const area = document.getElementById("gameArea");
+
+    area.innerHTML = `
+        <div style="text-align:center; margin-top:15px;">
+            <h3>🐍 RẮN SĂN MỒI</h3>
+            <p>Điểm: <span id="snakeScore">0</span></p>
+            <canvas id="snakeCanvas"
+                width="400" height="400"
+                style="width:100%; max-width:400px;
+                background:#101827; border:2px solid #38bdf8;
+                border-radius:10px;">
+            </canvas>
+            <p>Dùng phím mũi tên hoặc WASD để di chuyển.</p>
+            <button onclick="startSnake()">🔄 Chơi lại</button>
+        </div>
+    `;
+
+    snakeCanvas = document.getElementById("snakeCanvas");
+    snakeCtx = snakeCanvas.getContext("2d");
+
+    snake = [
+        {x: 10, y: 10},
+        {x: 9, y: 10},
+        {x: 8, y: 10}
+    ];
+
+    snakeDirection = {x: 1, y: 0};
+    snakeScore = 0;
+    snakeRunning = true;
+
+    document.getElementById("snakeScore").textContent = 0;
+
+    createFood();
+    drawSnake();
+
+    snakeTimer = setInterval(moveSnake, 120);
+}
+
+function createFood() {
+    food = {
+        x: Math.floor(Math.random() * 20),
+        y: Math.floor(Math.random() * 20)
+    };
+
+    if (snake.some(part => part.x === food.x && part.y === food.y)) {
+        createFood();
+    }
+}
+
+function drawSnake() {
+    snakeCtx.clearRect(0, 0, 400, 400);
+
+    snakeCtx.fillStyle = "#ef4444";
+    snakeCtx.fillRect(food.x * 20, food.y * 20, 18, 18);
+
+    snake.forEach((part, index) => {
+        snakeCtx.fillStyle = index === 0 ? "#38bdf8" : "#22c55e";
+        snakeCtx.fillRect(part.x * 20, part.y * 20, 18, 18);
+    });
+}
+
+function moveSnake() {
+    if (!snakeRunning) return;
+
+    const head = {
+        x: snake[0].x + snakeDirection.x,
+        y: snake[0].y + snakeDirection.y
+    };
+
+    const eating = head.x === food.x && head.y === food.y;
+
+    const bodyToCheck = eating ? snake : snake.slice(0, -1);
+
+    if (
+        head.x < 0 || head.x >= 20 ||
+        head.y < 0 || head.y >= 20 ||
+        bodyToCheck.some(part => part.x === head.x && part.y === head.y)
+    ) {
+        snakeRunning = false;
+        clearInterval(snakeTimer);
+        document.getElementById("game").textContent =
+            "💥 Game Over! Điểm của bạn: " + snakeScore;
+        return;
+    }
+
+    snake.unshift(head);
+
+    if (eating) {
+        snakeScore += 10;
+        document.getElementById("snakeScore").textContent = snakeScore;
+        createFood();
+    } else {
+        snake.pop();
+    }
+
+    drawSnake();
+}
+
+document.addEventListener("keydown", function(event) {
+    if (!snakeRunning) return;
+
+    const key = event.key.toLowerCase();
+
+    const directions = {
+        "arrowup": {x: 0, y: -1},
+        "w": {x: 0, y: -1},
+        "arrowdown": {x: 0, y: 1},
+        "s": {x: 0, y: 1},
+        "arrowleft": {x: -1, y: 0},
+        "a": {x: -1, y: 0},
+        "arrowright": {x: 1, y: 0},
+        "d": {x: 1, y: 0}
+    };
+
+    const next = directions[key];
+
+    if (!next) return;
+
+    event.preventDefault();
+
+    if (
+        next.x === -snakeDirection.x &&
+        next.y === -snakeDirection.y
+    ) return;
+
+    snakeDirection = next;
+});
+let chessGame;
+let chessSelected = null;
+let chessBotThinking = false;
+
+function startChess() {
+    chessGame = new Chess();
+    chessSelected = null;
+    chessBotThinking = false;
+    renderChess();
+}
+
+function renderChess() {
+    const area = document.getElementById("chessArea");
+    const board = chessGame.board();
+    const pieces = {
+        w: {k:"♔",q:"♕",r:"♖",b:"♗",n:"♘",p:"♙"},
+        b: {k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"}
+    };
+
+    let html = `
+        <div style="margin-top:15px;text-align:center">
+        <h3>♟️ CHESS VS BOT</h3>
+        <p>${chessBotThinking ? "🤖 BOT đang suy nghĩ..." :
+        chessGame.turn() === "w" ? "Lượt của bạn" : "Lượt của BOT"}</p>
+        <div style="display:grid;grid-template-columns:repeat(8,1fr);
+        max-width:400px;margin:auto;border:3px solid #65b9ff">
+    `;
+
+    for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+            const square = "abcdefgh"[c] + (8-r);
+            const piece = board[r][c];
+            const light = (r+c)%2 === 0;
+            const selected = chessSelected === square;
+
+            html += `
+                <button onclick="chessClick('${square}')"
+                style="
+                margin:0;padding:0;
+                aspect-ratio:1;
+                border-radius:0;
+                background:${selected ? '#facc15' : light ? '#f0d9b5' : '#b58863'};
+                color:${piece && piece.color === 'w' ? '#fff' : '#171717'};
+                font-size:clamp(22px,7vw,42px);
+                border:0;
+                text-shadow:1px 1px 2px #555;">
+                ${piece ? pieces[piece.color][piece.type] : ""}
+                </button>
+            `;
+        }
+    }
+
+    html += `</div>
+        <p>${chessGame.in_checkmate() ? "🏆 Chiếu hết!" :
+        chessGame.in_draw() ? "🤝 Hòa!" :
+        chessGame.in_check() ? "⚠️ Đang bị chiếu!" : "Chúc bạn chơi vui!"}</p>
+        <button onclick="startChess()">🔄 Chơi lại</button>
+        </div>`;
+
+    area.innerHTML = html;
+}
+
+function chessClick(square) {
+    if (!chessGame || chessGame.game_over() ||
+        chessBotThinking || chessGame.turn() !== "w") return;
+
+    const piece = chessGame.get(square);
+
+    if (chessSelected) {
+        const move = chessGame.move({
+            from: chessSelected,
+            to: square,
+            promotion: "q"
+        });
+
+        if (move) {
+            chessSelected = null;
+            chessBotThinking = true;
+            renderChess();
+            setTimeout(chessBotMove, 600);
+            return;
+        }
+    }
+
+    if (piece && piece.color === "w") {
+        chessSelected = square;
+    } else {
+        chessSelected = null;
+    }
+
+    renderChess();
+}
+
+function chessBotMove() {
+   if (!chessGame || chessGame.game_over()) {
+        chessBotThinking = false;
+        renderChess();
+        return;
+    }
+
+    const moves = chessGame.moves();
+
+    if (moves.length > 0) {
+        const move = moves[Math.floor(Math.random() * moves.length)];
+        chessGame.move(move);
+    }
+
+    chessBotThinking = false;
+    chessSelected = null;
+    renderChess();
+}
+</script>
+</body>
+</html>
