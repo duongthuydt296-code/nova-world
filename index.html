@@ -160,6 +160,23 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+    /* NOVA ACCOUNT BUTTON */
+.account-btn {
+    background: linear-gradient(135deg, #1677e8, #06b6d4);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.account-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px #168bff;
+}
 </style>
 </head>
 
@@ -199,6 +216,9 @@ footer {
     </div>
 
     <div class="status">● SYSTEM ONLINE</div>
+    <button class="account-btn" onclick="openNovaAccount()">
+    ACCOUNT
+</button>
 </header><div class="container">
 
     <section class="hero">
